@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="theme-color" content="#090b1c">
+  <meta name="description" content="极光雪夜：在冬日星光中珍藏记忆。">
+  <title>冬日来信 · 正式版 V1.0</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./opening.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
+</head>
+<body data-theme="gold" data-mode="tree" data-opening="true">
+  <audio id="winter-music" src="./audio/silent-night-1910.mp3" preload="metadata" loop></audio>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2c.6 5.9 4.1 9.4 10 10-5.9.6-9.4 4.1-10 10-.6-5.9-4.1-9.4-10-10 5.9-.6 9.4-4.1 10-10Z"/></symbol>
+    <symbol id="i-tree" viewBox="0 0 24 24"><path d="M12 3 5.2 11h3.3L3 18h18l-5.5-7h3.3L12 3ZM12 18v3"/></symbol>
+    <symbol id="i-galaxy" viewBox="0 0 24 24"><path d="M12 12c2.1-1.8 5.8-.6 5.4 2.6-.8 6-12.6 6.6-14.2-1.1C1.5 5.1 14.2.9 19.8 7.2c4.7 5.3.7 11.1-2.8 12.8M12 12h.01"/><circle cx="12" cy="12" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.7 5.7a5.1 5.1 0 0 0-7.2 0L12 7.2l-1.5-1.5A5.1 5.1 0 0 0 3.3 13L12 21l8.7-8a5.1 5.1 0 0 0 0-7.3Z"/></symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24"><path d="M12 7c-2.4-2-6.3-2.2-8.1.6-2.2 3.1.3 10.9 3.2 12.6 1.8 1.1 3.4-.4 4.9-.4s3.1 1.5 4.9.4c2.9-1.7 5.4-9.5 3.2-12.6C18.3 4.8 14.4 5 12 7ZM12 7c.1-2.8 1.3-4.3 3.4-5.4M13.2 5.4c1.5-2.5 4.3-2.8 6.3-2.3-1.1 2.2-3.8 3.4-6.3 2.3Z"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M8 11V5a1.5 1.5 0 0 1 3 0v5-7a1.5 1.5 0 0 1 3 0v7-5a1.5 1.5 0 0 1 3 0v6-3a1.5 1.5 0 0 1 3 0v7c0 4-2.4 7-6.5 7-2.9 0-4.5-1.6-6.3-4l-3.7-5.2a1.6 1.6 0 0 1 2.5-2L8 13"/></symbol>
+    <symbol id="i-settings" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2.3" fill="var(--icon-bg,#6c1527)"/><circle cx="16" cy="12" r="2.3" fill="var(--icon-bg,#6c1527)"/><circle cx="11" cy="18" r="2.3" fill="var(--icon-bg,#6c1527)"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13M9 5l12-2"/><ellipse cx="5.5" cy="18.5" rx="3.5" ry="2.5"/><ellipse cx="17.5" cy="16.5" rx="3.5" ry="2.5"/></symbol>
+    <symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 17 5-5 4 4 3-3 5 5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M8 5l8 7-8 7"/></symbol>
+  </svg>
+
+  <section id="letter-opening" class="letter-opening" role="dialog" aria-modal="true" aria-labelledby="opening-title" style="position:fixed;inset:0;z-index:100">
+    <div class="opening-backdrop" aria-hidden="true"></div>
+    <div class="opening-vignette" aria-hidden="true"></div>
+    <header class="opening-heading">
+      <div class="opening-edition">THE WINTER LETTER · NO. 01</div>
+      <h1 id="opening-title">一封冬日来信</h1>
+      <p>点击拆开来信，让星光从此刻启程。</p>
+    </header>
+    <div class="opening-center" aria-hidden="true">
+      <div class="opening-glow"></div>
+      <div id="opening-envelope" class="opening-envelope">
+        <div class="opening-flap-rear" aria-hidden="true"></div>
+        <div class="opening-envelope-back"></div>
+        <div class="opening-paper">
+          <div class="opening-paper-border"></div>
+          <span class="opening-paper-kicker">TO SOMEONE SPECIAL</span>
+          <span class="opening-paper-star">✧</span>
+          <span class="opening-paper-message">愿你岁岁平安</span>
+          <span class="opening-paper-line"></span>
+          <span class="opening-paper-small">A LITTLE CHRISTMAS WONDER</span>
+        </div>
+        <div class="opening-envelope-pocket">
+          <svg class="opening-pocket-foil" viewBox="0 0 300 166" preserveAspectRatio="none" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width=".62">
+              <path d="M4 161 H296 M10 157 H290 M22 153 Q34 137 53 150 Q69 161 82 148 Q90 140 100 146 M278 153 Q266 137 247 150 Q231 161 218 148 Q210 140 200 146"/>
+              <path d="M39 151 q8 -8 15 0 m192 0 q7 -8 15 0 M88 151 q9 -10 18 0 m88 0 q9 -10 18 0"/>
+              <path d="M118 155 H182 M126 151 H174 M140 158 L150 161 L160 158"/>
+              <path d="M13 151 L17 147 L21 151 L17 155Z M279 151 L283 147 L287 151 L283 155Z"/>
+            </g>
+          </svg>
+        </div>
+        <div class="opening-envelope-leftfold"></div>
+        <div class="opening-envelope-rightfold"></div>
+        <div class="opening-flap">
+          <svg class="opening-flap-foil" viewBox="0 0 300 170" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="letter-foil-gradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#76552e"/><stop offset=".23" stop-color="#d0a85d"/><stop offset=".44" stop-color="#fff0c4"/><stop offset=".63" stop-color="#a37c39"/><stop offset=".82" stop-color="#e6c77c"/><stop offset="1" stop-color="#846235"/>
+              </linearGradient>
+            </defs>
+            <g fill="none" stroke="url(#letter-foil-gradient)" stroke-width=".85">
+              <path d="M5 5H295L150 163Z M11 9H289L150 156Z"/>
+              <path d="M19 15H281 M27 19H273 M36 24 Q65 20 81 32 Q94 41 105 33 M264 24 Q235 20 219 32 Q206 41 195 33"/>
+              <path d="M40 26 q11 15 25 8 q11 -6 20 1 m175 -9 q-11 15 -25 8 q-11 -6 -20 1"/>
+              <path d="M53 48 Q74 43 86 55 Q96 65 111 58 M247 48 Q226 43 214 55 Q204 65 189 58"/>
+              <path d="M75 71 Q88 63 103 74 M225 71 Q212 63 197 74"/>
+              <path d="M103 89 Q116 77 132 80 M197 89 Q184 77 168 80"/>
+              <circle cx="150" cy="45" r="17"/><circle cx="150" cy="45" r="21" stroke-dasharray="1.2 3.1"/>
+              <path d="M150 21V24 M150 66V69 M126 45H129 M171 45H174 M134 29L136 31 M164 59L166 61 M166 29L164 31 M136 59L134 61"/>
+              <path fill="url(#letter-foil-gradient)" stroke-width=".4" d="M150 32 L153 42 L163 45 L153 48 L150 58 L147 48 L137 45 L147 42Z"/>
+              <path d="M122 73H178 M131 77H169 M144 82L150 85L156 82"/>
+              <path d="M150 111l3 4-3 4-3-4Z M150 121l2.2 3-2.2 3-2.2-3Z"/>
+            </g>
+          </svg>
+        </div>
+        <div class="opening-seal">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="letter-seal-gradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff0c1"/><stop offset=".33" stop-color="#e4bf6f"/><stop offset=".58" stop-color="#a57632"/><stop offset=".79" stop-color="#f1d18b"/><stop offset="1" stop-color="#95713b"/>
+              </linearGradient>
+            </defs>
+            <circle cx="50" cy="50" r="36" fill="none" stroke="url(#letter-seal-gradient)" stroke-width="1.2" stroke-dasharray="1.8 3.1"/>
+            <circle cx="50" cy="50" r="30.5" fill="none" stroke="url(#letter-seal-gradient)" stroke-width=".9" opacity=".67"/>
+            <path d="M50 22 56.5 41.5 77 41.5 60.3 53.4 66.8 73 50 60.8 33.2 73 39.7 53.4 23 41.5 43.5 41.5Z" fill="url(#letter-seal-gradient)" stroke="#78451e" stroke-width="1.25" stroke-linejoin="round"/>
+            <g fill="none" stroke="#fff0c4" opacity=".8" stroke-width=".7"><path d="M50 25L50 50L58 43 M50 50L75 42 M50 50L65 70 M50 50L50 59 M50 50L35 70 M50 50L26 42"/></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <canvas id="opening-dust" class="opening-dust" aria-hidden="true"></canvas>
+    <div class="opening-bottom">
+      <p id="opening-status" class="opening-status" role="status">等待你亲手拆封</p>
+      <button id="opening-enter" class="opening-enter" type="button">拆开来信</button>
+      <div class="opening-progress" aria-hidden="true"><i></i></div>
+      <button id="opening-music" type="button" class="opening-skip" aria-pressed="true">♫ 音乐开启</button>
+      <button id="opening-skip" class="opening-skip" type="button">跳过片头</button>
+    </div>
+    <noscript><p class="opening-nojs">此互动来信需要启用 JavaScript。</p></noscript>
+  </section>
+
+  <div class="experience" inert>
+    <header class="topbar">
+      <a class="identity" href="./" aria-label="冬日来信首页">
+        <span class="identity-emblem" aria-hidden="true"><svg><use href="#i-spark"/></svg></span>
+        <span class="identity-name"><span class="identity-overline">NO. 01 · WINTER LETTER</span><strong>冬日来信</strong></span>
+      </a>
+      <div class="header-edition" aria-hidden="true"><span>2026</span><span class="tiny-star">✳</span><span>DEC. 24 — 25</span></div>
+      <div class="header-actions">
+        <button id="camera-toggle" class="action action-primary" type="button" aria-pressed="false" aria-label="开启手势"><svg><use href="#i-hand"/></svg><span id="camera-toggle-label">开启手势</span></button>
+        <button id="music-toggle" class="action icon-button" type="button" aria-pressed="true" aria-label="关闭背景音乐" title="关闭背景音乐"><svg><use href="#i-music"/></svg></button>
+        <button id="settings-open" class="action icon-button" type="button" aria-label="设置" title="设置"><svg><use href="#i-settings"/></svg></button>
+        <button id="fullscreen" class="action icon-button" type="button" aria-label="全屏" title="全屏"><svg><use href="#i-full"/></svg></button>
+      </div>
+    </header>
+
+    <main class="stage">
+      <canvas id="aurora-sky" class="aurora-sky" aria-hidden="true"></canvas>
+      <div id="scene" class="scene" role="region" aria-label="可交互的冬日三维星光场景" tabindex="0"></div>
+      <div id="camera-notice" class="camera-notice" role="status" hidden></div>
+      <span class="frame-mark mark-tl" aria-hidden="true"></span><span class="frame-mark mark-tr" aria-hidden="true"></span><span class="frame-mark mark-bl" aria-hidden="true"></span><span class="frame-mark mark-br" aria-hidden="true"></span>
+      <div class="mode-caption" role="img" aria-label="Merry Christmas">
+        <span id="mode-index" hidden>01 / 04</span>
+        <span id="mode-title" hidden>AURORA CHRISTMAS</span>
+        <span id="mode-description" hidden>极光雪夜</span>
+        <svg class="merry-caption" viewBox="0 0 540 100" aria-hidden="true">
+          <defs><linearGradient id="merry-caption-gold" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff5d6"/><stop offset=".35" stop-color="#f5e2a7"/><stop offset=".65" stop-color="#d9ae58"/><stop offset="1" stop-color="#f1d18c"/>
+          </linearGradient></defs>
+          <text class="merry-script" x="270" y="74" text-anchor="middle" textLength="490" lengthAdjust="spacingAndGlyphs" fill="url(#merry-caption-gold)">Merry Christmas</text>
+        </svg>
+      </div>
+      <section id="camera-card" class="camera-card" aria-label="手势识别" hidden>
+        <div class="camera-top"><span class="camera-indicator" aria-hidden="true"></span><span id="camera-status" role="status">等待开启</span><button id="camera-close" type="button" aria-label="关闭摄像头" title="关闭摄像头"><svg><use href="#i-close"/></svg></button></div>
+        <div class="camera-picture"><video id="camera-preview" autoplay playsinline muted disablepictureinpicture disableremoteplayback aria-hidden="true" tabindex="-1" style="opacity:0!important;pointer-events:none!important;position:absolute;inset:0;width:100%;height:100%"></video><canvas id="hand-skeleton" role="img" aria-label="仅显示手部关键点和骨架，不显示摄像头原始图像" width="320" height="240" style="background:#000"></canvas></div>
+        <p id="gesture-label" aria-live="polite">正在等待手势</p>
+        <div class="camera-tips">握拳圣诞树 · 张手银河<br>单手比耶 · 平安果<br>竖拇指 · 爱心<br>捏合照片 · 食指旋转</div>
+      </section>
+      <section class="letter-card" aria-label="写给冬天的一封来信">
+        <div class="letter-edge" aria-hidden="true"></div>
+        <div class="intro">
+          <div class="letter-address">TO: &nbsp; THE ONES WE LOVE <span aria-hidden="true">✳</span></div>
+          <details id="letter-compose" class="letter-compose">
+            <summary><span>写一封来信</span><span class="letter-compose-chevron" aria-hidden="true">⌄</span></summary>
+            <div class="letter-compose-fields">
+              <label class="letter-content-label" for="letter-content">写给想念的人</label>
+              <textarea id="letter-content" rows="4" maxlength="600" placeholder="写下你的冬日祝福……" aria-describedby="letter-count">愿你岁岁平安，心中有光，所行皆温柔。</textarea>
+              <div class="letter-editor-actions"><small id="letter-count">18 / 300</small><button id="letter-share" type="button">生成分享链接</button></div>
+              <p id="letter-share-status" role="status" aria-live="polite"></p>
+            </div>
+          </details>
+          <button id="photo-upload" class="photo-upload" type="button"><svg><use href="#i-plus"/></svg>添加照片<span aria-hidden="true">↗</span></button>
+          <input id="photo-input" type="file" accept="image/*" multiple hidden>
+          <small class="privacy-note"><span class="privacy-dot"></span> 最多 24 张 · 照片仅在本设备使用</small>
+        </div>
+        <aside class="gallery" aria-label="照片收藏">
+          <details id="gallery-details">
+            <summary><svg><use href="#i-photo"/></svg><span>来信附页</span><span id="photo-count">00</span><span class="gallery-chevron">⌄</span></summary>
+            <div id="photo-list" class="photo-list"><div class="gallery-empty">为来信附上一张照片</div></div>
+          </details>
+          <div id="sample-controls" class="sample-controls" aria-label="示例照片">
+            <button id="sample-load" type="button">载入示例</button>
+            <button id="sample-clear" type="button" hidden>清除示例</button>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="bottom-area">
+      <div class="dock-heading"><span>PLAY</span><small>场景编排</small></div>
+      <nav class="mode-dock" aria-label="场景模式">
+        <button class="mode-button" type="button" data-mode="tree" aria-label="圣诞树" aria-pressed="true"><svg><use href="#i-tree"/></svg><span>圣诞树</span><kbd>01</kbd></button>
+        <button class="mode-button" type="button" data-mode="galaxy" aria-label="银河" aria-pressed="false"><svg><use href="#i-galaxy"/></svg><span>银河</span><kbd>02</kbd></button>
+        <button class="mode-button" type="button" data-mode="heart" aria-label="爱心" aria-pressed="false"><svg><use href="#i-heart"/></svg><span>爱心</span><kbd>03</kbd></button>
+        <button class="mode-button" type="button" data-mode="ring" aria-label="平安果" aria-pressed="false"><svg><use href="#i-apple"/></svg><span>平安果</span><kbd>04</kbd></button>
+      </nav>
+      <div class="bottom-right">拖动<span>・</span>探索</div>
+    </footer>
+    <small class="creator-credit">由抖音九燚原创分享，禁止倒卖</small>
+  </div>
+
+  <dialog id="settings-modal" class="modal settings-modal" aria-labelledby="settings-title">
+    <div class="modal-header"><div><span class="modal-kicker">PERSONALIZE</span><h2 id="settings-title">我的冬日调色盘</h2></div><button id="settings-close" class="icon-button modal-close" type="button" aria-label="关闭设置"><svg><use href="#i-close"/></svg></button></div>
+    <fieldset><legend>场景色调</legend><div class="theme-options">
+      <button class="theme-button" type="button" data-theme="gold" aria-label="极光暖金" aria-pressed="true"><i class="swatch swatch-gold"></i><span>极光暖金</span><small>金 · 翠 · 紫</small></button>
+      <button class="theme-button" type="button" data-theme="ice" aria-label="冰雪" aria-pressed="false"><i class="swatch swatch-ice"></i><span>冰雪</span><small>清澈 · 静谧</small></button>
+      <button class="theme-button" type="button" data-theme="rose" aria-label="莓红" aria-pressed="false"><i class="swatch swatch-rose"></i><span>莓红</span><small>细腻 · 浪漫</small></button>
+    </div></fieldset>
+    <div class="setting-line"><div><label for="quality">画面质量</label><small>低质量模式适合性能较低的设备</small></div><select id="quality"><option value="auto">自动</option><option value="high">高画质</option><option value="low">流畅优先</option></select></div>
+    <div class="setting-line renderer-setting"><div><label for="renderer">渲染方式</label><small class="renderer-indicator">显示引擎：<output id="renderer-status" role="status" aria-live="polite">检测中</output></small></div><select id="renderer"><option value="auto">自动</option><option value="webgl">WebGL</option><option value="canvas">Canvas</option></select></div>
+    <div class="range-setting"><label for="intensity">星光强度 <output id="intensity-value" for="intensity">90%</output></label><input id="intensity" type="range" min="0.7" max="1.6" step=".05" value=".9"><div class="range-labels"><span>柔和</span><span>明亮</span></div></div>
+    <div class="range-setting"><label for="sensitivity">手势灵敏度 <output id="sensitivity-value" for="sensitivity">50%</output></label><input id="sensitivity" type="range" min="0" max="1" step=".05" value=".5"><div class="range-labels"><span>稳健</span><span>灵敏</span></div></div>
+    <div class="range-setting"><label for="music-volume">背景音乐音量 <output id="music-volume-value" for="music-volume">45%</output></label><input id="music-volume" type="range" min="0" max="1" step=".05" value=".45"><div class="range-labels"><span>静音</span><span>响亮</span></div><small>平安夜 · 1910年公版歌谱演奏</small></div>
+    <p class="modal-privacy"><svg><use href="#i-hand"/></svg> 摄像头需由你主动开启。只在本机识别手部骨架，不显示原始画面。</p>
+  </dialog>
+  <dialog id="photo-modal" class="modal photo-modal" aria-labelledby="photo-caption">
+    <button id="photo-close" class="icon-button modal-close" type="button" aria-label="关闭照片"><svg><use href="#i-close"/></svg></button>
+    <div id="photo-stage" class="photo-stage" aria-label="照片展示区，可左右滑动">
+      <img id="photo-full" alt="">
+      <img id="photo-incoming" alt="" aria-hidden="true" hidden>
+      <button id="photo-prev" class="photo-arrow photo-arrow-prev" type="button" aria-label="上一张照片"><svg><use href="#i-arrow"/></svg></button>
+      <button id="photo-next" class="photo-arrow photo-arrow-next" type="button" aria-label="下一张照片"><svg><use href="#i-arrow"/></svg></button>
+    </div>
+    <div class="photo-caption"><span>FROM YOUR WINTER LETTER</span><h2 id="photo-caption" aria-live="polite">一份冬日记忆</h2><small class="photo-nav-hint">← → 切换照片 · 左右滑动</small></div>
+  </dialog>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
