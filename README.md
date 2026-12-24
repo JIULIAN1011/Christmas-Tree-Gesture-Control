@@ -1,23 +1,49 @@
-# 冬日来信 · 正式版 V1.0
-独立开发的三维互动圣诞树与照片回忆体验。使用原生 ES 模块、Three.js、MediaPipe Hand Landmarker；所有依赖都随包本地加载，不需要 API 密钥。
-## 使用
-Node.js 20 或更新版；在仓库根目录执行：
-```sh
+# 🎄 圣诞树-手势控制 | Christmas Tree Gesture Control
+
+**冬日来信 · V1.0 / Winter Letter · V1.0**
+
+[在线体验 / Live Demo](https://jiuyi-winter-letter-2026.aerialfolio14.chatgpt.site) · [复刻 Skill / Recreation Skill](skills/winter-letter-recreation/SKILL.md)
+
+## 中文
+
+一款电影感的三维互动圣诞贺卡，使用 Three.js 与 MediaPipe，在浏览器中完成星光动画、手势交互和个性化来信。
+
+### 功能
+- 手动拆信，星冠沿星轨点亮圣诞树；极光、飘雪、烟花与《平安夜》背景音乐。
+- 任意单手：握拳 → 圣诞树；张掌 → 银河；竖拇指 → 爱心；比耶 → 平安果；捏合查看照片，食指旋转。
+- 支持导入本地照片、编辑祝福并生成分享链接。摄像头仅在主动授权后使用，画面只显示手部骨架，不上传原始视频；照片不随链接发送。
+- 支持鼠标和触屏，无需摄像头也可体验。
+
+### 运行与复刻
+安装 Node.js 20+，克隆后执行：
+```bash
+git clone https://github.com/JIULIAN1011/Christmas-Tree-Gesture-Control.git
+cd Christmas-Tree-Gesture-Control
 npm start
 ```
-Chrome 打开 http://127.0.0.1:4173 。本机 localhost 或 HTTPS 可访问摄像头。优先 Chrome；摄像头授权后才识别。移动端支持触控及按钮，照片保留在当前页面内存，刷新后需重新导入。
-## 测试
-```sh
-npm test
-```
-## 授权
-源码为独立创作，当前未设定对外开源授权。第三方许可、官方版本及哈希见 [licenses/README.md](licenses/README.md)。不得把第三方组件当作独占自有作品。商业发布前复核授权和全部设备测试。
+打开 `http://127.0.0.1:4173`，推荐 Chrome。运行 `npm test` 进行自动化测试。
 
-### 示例照片
-首次进入时预加载五张原创生成的冬日场景照片，用于测试捏合/点选、收藏和大图。可在「来信附页」清除或重新载入；不会删除你导入的个人照片。五张素材为本项目通过内置图像生成工具原创生成的雪夜木屋、圣诞灯光、冬日热可可、圣诞礼物和极光森林，无真实人物与第三方图片。
+**使用复刻 Skill：** 将 [`skills/winter-letter-recreation`](skills/winter-letter-recreation) 整个目录复制到 Codex 的 `~/.codex/skills/`（Windows 为 `%USERPROFILE%\.codex\skills\`），然后在 Codex 中输入 `$winter-letter-recreation`，描述你的需求。Skill 包含实现指南与验收清单，帮助从零复刻和自定义。
 
-### 个性化来信
-右下角可编辑最多300个 Unicode 字符的来信，生成带文字的链接。正文保存在 URL fragment，不上传服务端；个人照片仅存在当前设备，不会随链接发送。收信人必须具备站点访问权限。
+## English
 
-### 背景音乐
-手动拆信或跳过片头时开始循环播放《平安夜》，主场景不重新启动播放；按钮可静音，设置内可调音量。使用1910年《Hymns of the Living Church》第122首历史公版歌谱本地演奏，不使用第三方录音。见 [曲谱来源](licenses/SILENT-NIGHT-1910.txt)。没有星光、纸张或按键音效。
+A cinematic 3D interactive Christmas greeting built with Three.js and MediaPipe, featuring starlight animation, hand gestures, and personalized letters in the browser.
+
+### Features
+- Manually open an envelope to reveal a star-built tree, auroras, snow, fireworks, and *Silent Night* background music.
+- Either hand: fist → tree; open palm → galaxy; thumbs-up → heart; peace sign → apple; pinch to view photos; point to rotate.
+- Import local photos, write a message, and generate a shareable link. Camera access is opt-in; only hand landmarks are displayed. Raw video is not uploaded, and photos are not included in shared links.
+- Mouse and touch controls are available without a camera.
+
+### Run & recreate
+Install Node.js 20+, then use the clone and start commands above. Open `http://127.0.0.1:4173` in Chrome. Run `npm test` to check the project.
+
+**Recreation Skill:** Copy the entire [`skills/winter-letter-recreation`](skills/winter-letter-recreation) directory into your Codex skills folder (`~/.codex/skills/`), then invoke `$winter-letter-recreation` and describe your desired changes. The skill includes implementation guidance and an acceptance checklist.
+
+## 署名与授权 / Credits & Licensing
+
+由抖音九燚原创分享，禁止倒卖。 / Originally created and shared by 九燚 (Douyin). No resale.
+
+公开供学习与交流；本项目未授予额外开源许可证，第三方资源遵循各自许可。 / Public for learning and reference; no additional open-source license is granted for original project code. Third-party resources retain their respective licenses.
+
+[第三方许可 / Third-party licenses](licenses/README.md) · [公版音乐来源 / Public-domain score source (1910)](licenses/SILENT-NIGHT-1910.txt)
