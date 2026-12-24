@@ -1,5 +1,5 @@
 import {createUI} from './ui.mjs';
-import {createScene} from './scene.mjs';
+import {createScene} from './scene.mjs?v=compat1';
 import {createGestureController} from './gesture.mjs';
 import {startOpening} from './opening.mjs';
 import {setupMusic} from './music.mjs';
@@ -140,6 +140,8 @@ void loadSamples();
 setupPersonalLetter();
 setupMusic();
 startOpening({renderer:scene});
+for(const id of ['opening-enter','opening-skip']) document.getElementById(id).disabled=false;
+document.documentElement.setAttribute('data-winter-ready','true');
 window.addEventListener('pagehide',()=>{
   ++sampleGeneration;cameraActive=false;gesture.stop();scene.dispose();
   photos.forEach(p=>URL.revokeObjectURL(p.url));

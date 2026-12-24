@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from './vendor/three/build/three.module.js';
 import {buildParticles, shapePoint, normalizeMode, ornamentAnchors, photoAnchors, palette, projectPoint, randomSequence, readableRotation, particleStyle, ribbonPoint, galaxyPoint, treeParticleStyle, treeFrameZoom, opticalScale, opticalDiameter, flightAnchor, flightStar, appleParticleStyle, photoMounts, frameCorners, crownMesh, pointInPolygon, heartParticleStyle, heartbeatScale, openingRevealAlpha, treeSpread, TREE_TURNS} from './scene-model.mjs';
 
 const TAU=Math.PI*2, maxParticles=24000, samples=buildParticles(maxParticles,87613), ornaments=ornamentAnchors(49);

@@ -9,7 +9,6 @@
   <title>冬日来信 · 正式版 V1.0</title>
   <link rel="stylesheet" href="./style.css">
   <link rel="stylesheet" href="./opening.css">
-  <script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js","three/addons/":"./vendor/three/examples/jsm/"}}</script>
 </head>
 <body data-theme="gold" data-mode="tree" data-opening="true">
   <audio id="winter-music" src="./audio/silent-night-1910.mp3" preload="metadata" loop></audio>
@@ -101,11 +100,11 @@
     </div>
     <canvas id="opening-dust" class="opening-dust" aria-hidden="true"></canvas>
     <div class="opening-bottom">
-      <p id="opening-status" class="opening-status" role="status">等待你亲手拆封</p>
-      <button id="opening-enter" class="opening-enter" type="button">拆开来信</button>
+      <p id="opening-status" class="opening-status" role="status">正在加载星光场景，请稍候…</p>
+      <button id="opening-enter" class="opening-enter" type="button" disabled>拆开来信</button>
       <div class="opening-progress" aria-hidden="true"><i></i></div>
       <button id="opening-music" type="button" class="opening-skip" aria-pressed="true">♫ 音乐开启</button>
-      <button id="opening-skip" class="opening-skip" type="button">跳过片头</button>
+      <button id="opening-skip" class="opening-skip" type="button" disabled>跳过片头</button>
     </div>
     <noscript><p class="opening-nojs">此互动来信需要启用 JavaScript。</p></noscript>
   </section>
@@ -215,6 +214,15 @@
     <div class="photo-caption"><span>FROM YOUR WINTER LETTER</span><h2 id="photo-caption" aria-live="polite">一份冬日记忆</h2><small class="photo-nav-hint">← → 切换照片 · 左右滑动</small></div>
   </dialog>
 
-  <script type="module" src="./app.mjs"></script>
+  <script>
+(function(){
+  var status=document.getElementById('opening-status');
+  function pending(){return !document.documentElement.hasAttribute('data-winter-ready');}
+  function fail(){if(pending())status.textContent='场景加载失败，请刷新网页或使用新版浏览器。';}
+  window.addEventListener('error',function(e){if(e.target && e.target.id==='winter-app' || e.target===window)fail();},true);
+  setTimeout(function(){if(pending())status.textContent='加载较慢，请稍候；如一直无反应，请刷新网页。';},12000);
+})();
+</script>
+<script id="winter-app" type="module" src="./app.mjs?v=compat1"></script>
 </body>
 </html>
