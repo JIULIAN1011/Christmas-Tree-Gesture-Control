@@ -1,9 +1,0 @@
-Background music: Silent Night, Holy Night (Stille Nacht)
-Franz Xaver Gruber (1787–1863), melody composed 1818.
-Score edition: Hymns of the Living Church (1910), hymn no. 122.
-Public-domain historical page: https://hymnary.org/hymn/HoLC1910/122
-Source scan: https://hymnary.org/page/fetch/HoLC1910/136/high/122
-Historical score verification: https://www.stillenacht.at/en/text-and-music
-The instrumental MP3 is a new rendering of the four-part notation on the historical score, not a third-party recording or modern arrangement.
-Rendered on the local environment with FluidSynth and TimGM6mb soundfont (GPL-2; soundfont itself is not distributed in this project).
-No third-party recording, new composition, or extra sound effects are included.
